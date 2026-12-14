@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed & Samah • katbketab Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fbf6f0;
+      --card-white: #fffdfb;
+      --burgundy: #5c1d2e;
+      --burgundy-dark: #42121f;
+      --gold: #c69c53;
+      --gold-light: #e7cfa0;
+      --text-dark: #2c2023;
+      --text-muted: #6f5e62;
+      --border-soft: #eadbc8;
+      --shadow-soft: 0 18px 45px rgba(92, 29, 46, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(198, 156, 83, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(92, 29, 46, 0.08) 0%, transparent 45%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 14px 80px;
+      overflow-x: hidden;
+    }
+
+    /* Envelope Intro Screen */
+    .envelope-wrapper {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .envelope-wrapper.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      display: none;
+    }
+
+    .envelope-prompt {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--burgundy);
+      margin-bottom: 18px;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      background: linear-gradient(145deg, #f3e3cb, #e4cca8);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 135px;
+      background: linear-gradient(180deg, #ebd6b7, #d9bc91);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-bottom: 1px solid var(--gold);
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 2;
+    }
+
+    .envelope-box.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 3;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #7d283f, var(--burgundy-dark));
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(66, 18, 31, 0.35);
+      border: 2px solid var(--gold);
+      margin-top: 26px;
+    }
+
+    .open-btn-text {
+      position: relative;
+      z-index: 3;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+
+    /* Main Invitation Card */
+    .invitation-card {
+      display: none;
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 36px 26px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      animation: fadeSlideUp 0.7s ease forwards;
+    }
+
+    .invitation-card.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-frame {
+      border: 1px solid rgba(198, 156, 83, 0.45);
+      border-radius: 16px;
+      padding: 28px 20px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .couple-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 6vw, 3rem);
+      font-weight: 700;
+      color: var(--burgundy);
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .ampersand {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 400px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      margin: 22px 0;
+    }
+
+    .details-box {
+      background: #fdf9f4;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .details-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .event-date-text {
+      font-weight: 600;
+      color: var(--burgundy);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .venue-text {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .map-link {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--burgundy);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .map-link:hover {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+/* Couple Photo Gallery */
+.gallery-section {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.gallery-title {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--burgundy);
+  font-size: 1.7rem;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.photo-gallery img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid var(--gold-light);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease;
+}
+
+.photo-gallery img:hover {
+  transform: scale(1.04);
+}
+
+.photo-gallery img:last-child {
+  grid-column: 1 / -1;
+  height: 230px;
+}
+
+@media (max-width: 400px) {
+  .photo-gallery img {
+    height: 150px;
+  }
+}
+    /* Countdown */
+    .countdown-title {
+      text-align: center;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .time-box {
+      background: #fdf9f4;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* RSVP Section */
+    .rsvp-section {
+      margin-top: 10px;
+    }
+
+    .rsvp-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--burgundy);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--burgundy);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    #thank-you {
+      display: none;
+      padding: 18px;
+      background: #fdf7ee;
+      border: 1px solid var(--gold-light);
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* Floating Music Button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(92, 29, 46, 0.25);
+      z-index: 50;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.06);
+      background: var(--burgundy-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Envelope Screen -->
+  <div class="envelope-wrapper" id="envelope-screen">
+    <p class="envelope-prompt">A special moment awaits you...</p>
+    <div class="envelope-box" id="envelope-box" onclick="openInvitation()">
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">M &amp; S</div>
+      <span class="open-btn-text">Tap to Open Invitation</span>
+    </div>
+  </div>
+
+  <!-- Main Invitation Card -->
+  <div class="invitation-card" id="invite-card">
+    <div class="card-frame">
+      <p class="eyebrow">katbketab Celebration</p>
+      <h1 class="couple-names">Mohamed <span class="ampersand">&amp;</span> Samah</h1>
+      <p class="subtitle">
+        ୨ৎ 𝑻𝒘𝒐 𝑯𝒆𝒂𝒓𝒕𝒔, 𝑶𝒏𝒆 𝑷𝒓𝒐𝒎𝒊𝒔𝒆. 𝑭𝒐𝒓𝒆𝒗𝒆𝒓 𝑩𝒆𝒈𝒊𝒏𝒔 𝑻𝒐𝒅𝒂𝒚. ୨ৎ 🤍.
+      </p>
+<!-- Couple Photo Gallery -->
+<div class="gallery-section">
+
+  <h2 class="gallery-title">୨ৎ Our Beautiful Moments ୨ৎ</h2>
+
+  <div class="photo-gallery">
+    <img src="images/couple1.jpg" alt="Our Moment 1">
+    <img src="images/couple2.jpg" alt="Our Moment 2">
+    <img src="images/couple3.jpg" alt="Our Moment 3">
+    <img src="images/couple4.jpg" alt="Our Moment 4">
+    <img src="images/couple5.jpg" alt="Our Moment 5">
+  </div>
+
+</div>
+      <div class="divider"></div>
+
+      <div class="details-box">
+        <p class="details-label">Date, Time &amp; Venue</p>
+        <p class="event-date-text">Friday, December 18, 2026 • 7:00 PM</p>
+        <p class="venue-text">Join us as we celebrate this special evening together.</p>
+        <a class="map-link" href="https://maps.app.goo.gl/3RfoL96Kx1g3dJZV9" target="_blank" rel="noopener noreferrer">
+          View Location on Google Maps
+        </a>
+      </div>
+
+      <p class="countdown-title">Counting Down to Our Special Day</p>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-num" id="days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="minutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="seconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="rsvp-section">
+        <h2 class="rsvp-heading">୨ৎ 𝑳𝒆𝒕 𝑼𝒔 𝑲𝒏𝒐𝒘 ୨ৎ</h2>
+        <form id="rsvp-form" onsubmit="handleRSVP(event)">
+          <div class="form-group">
+            <label for="guest-name">Your Full Name</label>
+            <input type="text" id="guest-name" name="guest-name" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="attendance">Will You Attend?</label>
+            <select id="attendance" name="attendance" required>
+              <option value="" disabled selected>Select an option</option>
+              <option value="Joyfully Attending">Joyfully Attending</option>
+              <option value="Regretfully Declining">Regretfully Declining</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="wishes">Warm Wishes for Mohamed &amp; Samah (Optional)</label>
+            <textarea id="wishes" name="wishes" rows="3" placeholder="Write your message..."></textarea>
+          </div>
+
+          <button type="submit" class="btn">confirm</button>
+        </form>
+
+        <div id="thank-you">
+          <h3 style="color: var(--burgundy); font-family: 'Cormorant Garamond', serif; font-size: 1.45rem;">Thank You!</h3>
+          <p id="thank-you-msg" style="font-size: 0.92rem; margin: 8px 0 14px; color: var(--text-dark);">Your response has been recorded.</p>
+          <button type="button" class="btn" onclick="resetRSVP()">Send Another Response</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music Toggle & Audio -->
+  <button type="button" class="music-btn" id="music-toggle" onclick="toggleMusic()" aria-label="Toggle Music">🔇</button>
+  <audio id="bg-music" src="./song.mp3" loop preload="auto"></audio>
+
+  <script>
+    const envelopeBox = document.getElementById('envelope-box');
+    const envelopeScreen = document.getElementById('envelope-screen');
+    const inviteCard = document.getElementById('invite-card');
+    const music = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+
+    function startAudio() {
+      if (!music) return;
+      music.play().then(() => {
+        musicToggle.textContent = '🔊';
+      }).catch(() => {
+        musicToggle.textContent = '🔇';
+      });
+    }
+
+    function toggleMusic() {
+      if (!music) return;
+      if (music.paused) {
+        music.play().then(() => {
+          musicToggle.textContent = '🔊';
+        }).catch(() => {
+          musicToggle.textContent = '🔇';
+        });
+      } else {
+        music.pause();
+        musicToggle.textContent = '🔇';
+      }
+    }
+
+    function openInvitation() {
+      envelopeBox.classList.add('open');
+      startAudio();
+      setTimeout(() => {
+        envelopeScreen.classList.add('hidden');
+        inviteCard.classList.add('active');
+      }, 550);
+    }
+
+    // Countdown Timer: December 18, 2026 at 7:00 PM
+    const targetDate = new Date("2026-12-18T19:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // RSVP Handling
+    function handleRSVP(event) {
+      event.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const attendance = document.getElementById('attendance').value;
+
+      document.getElementById('rsvp-form').style.display = 'none';
+      document.getElementById('thank-you-msg').textContent =
+        `Thank you, ${name}! Your status (${attendance}) has been noted for Mohamed & Samah's engagement.`;
+      document.getElementById('thank-you').style.display = 'block';
+    }
+
+    function resetRSVP() {
+      document.getElementById('rsvp-form').reset();
+      document.getElementById('thank-you').style.display = 'none';
+      document.getElementById('rsvp-form').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
